@@ -41,5 +41,8 @@ status: "accepted"
 
 ## 5. Validation & Touchpoints
 
-* **Composition Root (`ed-app`):** Instantiates `MonitorBus`, wraps `ed-telemetry` / `ed-state-client` boundaries with `ed-probes`, and starts background probes.
+* **End-User & Composition Root Placement:** `ed-probes` is invoked **exclusively** at the application composition root (`ed-app` startup or `ed-integration-smoke` test harness)—never inside leaf `ed-*` packages:
+  1. Instantiate `MonitorBus` (`ed-monitor`).
+  2. Wrap `ed-telemetry` / `ed-state-client` boundary calls with `wrap_sse_consumer(...)`, `wrap_state_apply(...)`, or `time_call(...)` passing `emitter=bus.emit`.
+  3. Start `LoopLagProbe` and `ResourceProbe` on the app's `asyncio` loop at startup and stop them on shutdown.
 * **Verification:** `ruff check .`, `mypy src/`, and `pytest` (including `tests/architecture/test_boundaries.py`).
