@@ -1,15 +1,12 @@
-"""Pure domain exception hierarchy for business rule violations."""
-
-from __future__ import annotations
+"""Domain exceptions for ed-probes."""
 
 
 class DomainError(Exception):
-    """Base domain exception. All domain errors must inherit from this root."""
+    """Base exception for all domain-level errors."""
 
 
-class DomainValidationError(DomainError):
-    """Raised when an entity or value object fails invariant self-validation."""
+class ProbeConfigError(DomainError, ValueError):
+    """Raised when a probe or boundary wrapper is misconfigured."""
 
 
-class HealthCheckFailedError(DomainError):
-    """Raised when an assertive operational health check fails."""
+DomainValidationError = ProbeConfigError

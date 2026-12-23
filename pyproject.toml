@@ -4,13 +4,14 @@ version = "0.1.0"
 description = "Hexagonally architected service"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["ed-monitor>=0.1.0"]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project.optional-dependencies]
+psutil = ["psutil>=5.9"]
 dev = [
 # Boundary Linters & Architectural Compliance
 "import-linter>=2.1",
@@ -32,3 +33,10 @@ select = ["E", "F", "W", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.uv.sources]
+ed-monitor = { git = "https://github.com/mnaatjes/ed-monitor.git", tag = "v0.1.0" }
+
+[[tool.mypy.overrides]]
+module = ["ed_monitor", "ed_monitor.*"]
+ignore_missing_imports = true
